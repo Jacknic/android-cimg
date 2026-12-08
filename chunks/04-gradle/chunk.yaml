@@ -53,6 +53,33 @@ variants:
   - name: "8.14"
     args:
       GRADLE_VERSION: 8.14.4
+  - name: "9.0"
+    args:
+      GRADLE_VERSION: 9.0.0
+  - name: "9.1"
+    args:
+      GRADLE_VERSION: 9.1.0
   - name: "9.2"
     args:
       GRADLE_VERSION: 9.2.1
+  - name: "9.3"
+    args:
+      GRADLE_VERSION: 9.3.1
+  - name: "9.4"
+    args:
+      GRADLE_VERSION: 9.4.1
+  - name: "9.5"
+    args:
+      GRADLE_VERSION: 9.5.1
+  - name: "9.6"
+    args:
+      GRADLE_VERSION: 9.6.1
+  - name: "9.7"
+    args:
+      GRADLE_VERSION: 9.7.1
+  - name: "9.8"
+    args:
+      GRADLE_VERSION: 9.8.2
+  - name: "9.9"
+    args:
+      GRADLE_VERSION: 9.9.3
