@@ -157,6 +157,68 @@ combiner:
       chunks:
         - 03-java:21
 
+    # API 37 variants  -----------------
+    - name: api-37
+      ref:
+        - api-base
+      chunks:
+        - 02-api:37
+
+    - name: api-31t37
+      ref:
+        - api-base
+      chunks:
+        - 02-api:31
+        - 02-api:32
+        - 02-api:33
+        - 02-api:34
+        - 02-api:35
+        - 02-api:36
+        - 02-api:37
+
+    - name: api-24t37
+      ref:
+        - api-base
+      chunks:
+        - 02-api:24
+        - 02-api:25
+        - 02-api:26
+        - 02-api:27
+        - 02-api:28
+        - 02-api:29
+        - 02-api:30
+        - 02-api:31
+        - 02-api:32
+        - 02-api:33
+        - 02-api:34
+        - 02-api:35
+        - 02-api:36
+        - 02-api:37
+
+    - name: api-31t37-jdk17
+      ref:
+        - api-31t37
+      chunks:
+        - 03-java:17
+
+    - name: api-31t37-jdk21
+      ref:
+        - api-31t37
+      chunks:
+        - 03-java:21
+
+    - name: api-24t37-jdk17
+      ref:
+        - api-24t37
+      chunks:
+        - 03-java:17
+
+    - name: api-24t37-jdk21
+      ref:
+        - api-24t37
+      chunks:
+        - 03-java:21
+
     # Fine-grained API variants  -----------------
     - name: api-24t26
       ref:
@@ -189,6 +251,13 @@ combiner:
       chunks:
         - 02-api:34
         - 02-api:35
+
+    - name: api-36t37
+      ref:
+        - api-base
+      chunks:
+        - 02-api:36
+        - 02-api:37
 
     - name: api-24t26-jdk17
       ref:
@@ -235,6 +304,18 @@ combiner:
     - name: api-34t35-jdk21
       ref:
         - api-34t35
+      chunks:
+        - 03-java:21
+
+    - name: api-36t37-jdk17
+      ref:
+        - api-36t37
+      chunks:
+        - 03-java:17
+
+    - name: api-36t37-jdk21
+      ref:
+        - api-36t37
       chunks:
         - 03-java:21
 
@@ -684,6 +765,69 @@ combiner:
         - 05-cmake
         - 06-ndk:26.3.11579264
 
+    # API 37 Gradle variants  -----------------
+    - name: api-24t37-gradle-8.2
+      ref:
+        - api-24t37-jdk17
+      chunks:
+        - 04-gradle:8.2
+
+    - name: api-24t37-gradle-8.7
+      ref:
+        - api-24t37-jdk17
+      chunks:
+        - 04-gradle:8.7
+
+    - name: api-24t37-gradle-8.14
+      ref:
+        - api-24t37-jdk21
+      chunks:
+        - 04-gradle:8.14
+
+    - name: api-24t37-gradle-9.2
+      ref:
+        - api-24t37-jdk21
+      chunks:
+        - 04-gradle:9.2
+
+    - name: api-31t37-gradle-8.2
+      ref:
+        - api-31t37-jdk17
+      chunks:
+        - 04-gradle:8.2
+
+    - name: api-31t37-gradle-8.7
+      ref:
+        - api-31t37-jdk17
+      chunks:
+        - 04-gradle:8.7
+
+    - name: api-31t37-gradle-8.14
+      ref:
+        - api-31t37-jdk21
+      chunks:
+        - 04-gradle:8.14
+
+    - name: api-31t37-gradle-9.2
+      ref:
+        - api-31t37-jdk21
+      chunks:
+        - 04-gradle:9.2
+
+    - name: api-24t37-gradle-8.2-ndk-26.3.11579264
+      ref:
+        - api-24t37-gradle-8.2
+      chunks:
+        - 05-cmake
+        - 06-ndk:26.3.11579264
+
+    - name: api-31t37-gradle-8.2-ndk-26.3.11579264
+      ref:
+        - api-31t37-gradle-8.2
+      chunks:
+        - 05-cmake
+        - 06-ndk:26.3.11579264
+
     # Fine-grained API Gradle variants  -----------------
     - name: api-24t26-gradle-8.2
       ref:
@@ -781,6 +925,30 @@ combiner:
       chunks:
         - 04-gradle:9.2
 
+    - name: api-36t37-gradle-8.2
+      ref:
+        - api-36t37-jdk17
+      chunks:
+        - 04-gradle:8.2
+
+    - name: api-36t37-gradle-8.7
+      ref:
+        - api-36t37-jdk17
+      chunks:
+        - 04-gradle:8.7
+
+    - name: api-36t37-gradle-8.14
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:8.14
+
+    - name: api-36t37-gradle-9.2
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.2
+
     # Gradle 9 line variants for single API 36  -----------------
     - name: api-36-gradle-9.0
       ref:
@@ -845,6 +1013,61 @@ combiner:
         - 02-api:36
         - 04-gradle:9.9
 
+    # Gradle 9 line variants for the smallest recent API range  -----------------
+    - name: api-36t37-gradle-9.0
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.0
+
+    - name: api-36t37-gradle-9.1
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.1
+
+    - name: api-36t37-gradle-9.3
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.3
+
+    - name: api-36t37-gradle-9.4
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.4
+
+    - name: api-36t37-gradle-9.5
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.5
+
+    - name: api-36t37-gradle-9.6
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.6
+
+    - name: api-36t37-gradle-9.7
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.7
+
+    - name: api-36t37-gradle-9.8
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.8
+
+    - name: api-36t37-gradle-9.9
+      ref:
+        - api-36t37-jdk21
+      chunks:
+        - 04-gradle:9.9
+
     # Fine-grained API NDK variants  -----------------
     - name: api-24t26-gradle-8.2-ndk-26.3.11579264
       ref:
@@ -877,6 +1100,20 @@ combiner:
     - name: api-36-gradle-9.9-ndk-26.3.11579264
       ref:
         - api-36-gradle-9.9
+      chunks:
+        - 05-cmake
+        - 06-ndk:26.3.11579264
+
+    - name: api-36t37-gradle-8.2-ndk-26.3.11579264
+      ref:
+        - api-36t37-gradle-8.2
+      chunks:
+        - 05-cmake
+        - 06-ndk:26.3.11579264
+
+    - name: api-36t37-gradle-9.9-ndk-26.3.11579264
+      ref:
+        - api-36t37-gradle-9.9
       chunks:
         - 05-cmake
         - 06-ndk:26.3.11579264
@@ -976,6 +1213,48 @@ combiner:
     - name: api-36-gradle-9.2-ndk-26.3.11579264
       ref:
         - api-36-gradle-9.2
+      chunks:
+        - 05-cmake
+        - 06-ndk:26.3.11579264
+
+    - name: api-37-gradle-8.2
+      ref:
+        - api-base-jdk17
+      chunks:
+        - 02-api:37
+        - 04-gradle:8.2
+
+    - name: api-37-gradle-8.7
+      ref:
+        - api-base-jdk17
+      chunks:
+        - 02-api:37
+        - 04-gradle:8.7
+
+    - name: api-37-gradle-8.14
+      ref:
+        - api-base-jdk21
+      chunks:
+        - 02-api:37
+        - 04-gradle:8.14
+
+    - name: api-37-gradle-9.2
+      ref:
+        - api-base-jdk21
+      chunks:
+        - 02-api:37
+        - 04-gradle:9.2
+
+    - name: api-37-gradle-8.2-ndk-26.3.11579264
+      ref:
+        - api-37-gradle-8.2
+      chunks:
+        - 05-cmake
+        - 06-ndk:26.3.11579264
+
+    - name: api-37-gradle-9.2-ndk-26.3.11579264
+      ref:
+        - api-37-gradle-9.2
       chunks:
         - 05-cmake
         - 06-ndk:26.3.11579264
