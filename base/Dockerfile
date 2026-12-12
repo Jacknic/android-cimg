@@ -19,3 +19,5 @@ RUN curl -fsSL "https://get.sdkman.io" | bash
 ENV TZ=Asia/Shanghai \
     LANG=C.UTF-8 \
     LANGUAGE=C.UTF-8 
+
+LABEL org.opencontainers.image.source=https://github.com/Jacknic/android-cimg
