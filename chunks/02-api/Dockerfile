@@ -8,15 +8,15 @@ ARG SDK_VERSION
 ENV ANDROID_HOME "${HOME}/.android-sdk"
 
 # Install Android SDK Tools
-RUN PLATFORM_PACKAGE="platforms;android-${SDK_VERSION}" && \
-    if ! sdkmanager --list | awk '{ print $1 }' | grep -Fxq "${PLATFORM_PACKAGE}"; then \
-        PLATFORM_PACKAGE=$(sdkmanager --list \
-            | awk -v p="platforms;android-${SDK_VERSION%%.*}." \
-                'index($1, p) == 1 && substr($1, length(p) + 1) ~ /^[0-9]+(\.[0-9]+)*$/ { print $1 }' \
-            | sort -V | tail -1); \
-    fi && \
-    [ -n "${PLATFORM_PACKAGE}" ] && \
-    yes | sdkmanager "${PLATFORM_PACKAGE}" && \
+RUN PLATFORM_PACKAGES=$(sdkmanager --list \
+        | awk -v p="platforms;android-${SDK_VERSION%%.*}" \
+            '$1 == p || (index($1, p ".") == 1 && substr($1, length(p) + 2) ~ /^[0-9]+(\.[0-9]+)*$/) { print $1 }' \
+        | sort -u) && \
+    [ -n "${PLATFORM_PACKAGES}" ] && \
+    printf '%s\n' "${PLATFORM_PACKAGES}" \
+        | while IFS= read -r pkg; do \
+            yes | sdkmanager "${pkg}" || exit 1; \
+          done && \
     BUILD_TOOLS_MAJOR=${SDK_VERSION%%.*} && \
     BUILD_TOOLS_PACKAGES=$(sdkmanager --list \
         | awk -v p="build-tools;${BUILD_TOOLS_MAJOR}." 'index($1, p) == 1 && $1 !~ /-rc/ { print $1 }' \
